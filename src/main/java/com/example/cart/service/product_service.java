@@ -6,7 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
+import java.util.List;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.Files;
@@ -103,6 +103,10 @@ public class product_service {
 
 
 
+    }
+
+    public List<product_entity> get_all_products() {
+        return product_repo.findAll();
     }
 
 
