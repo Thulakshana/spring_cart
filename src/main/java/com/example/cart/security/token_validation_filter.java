@@ -1,5 +1,6 @@
 package com.example.cart.security;
 
+import com.example.cart.repository.blacklist_repository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,6 +20,7 @@ import java.util.List;
 public class token_validation_filter extends OncePerRequestFilter {
 
     private final jwt_utill jwt_utill_file;
+    private final blacklist_repository black_repo;
 
     @Override
     protected void doFilterInternal(
@@ -33,13 +35,14 @@ public class token_validation_filter extends OncePerRequestFilter {
 
             String token = header.substring(7);
 
-            // Step 1: Check blacklist
-           // if (black_repo.existsByToken(token)) {
-//
-               // response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-              //  response.getWriter().write("Token has been revoked");
-              //  return;
-          //  }
+            //check  black list
+
+           if (black_repo.existsByToken(token)) {
+
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.getWriter().write("Token has been revoked");
+               return;
+            }
 
             // Step 2: Validate JWT
             if (!jwt_utill_file.validation_token(token)) {
