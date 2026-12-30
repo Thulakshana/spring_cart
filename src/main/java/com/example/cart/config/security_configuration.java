@@ -27,7 +27,7 @@ public class security_configuration {
                 .authorizeHttpRequests(auth->auth.requestMatchers(
                         "/register/register",
                         "/register/loging"
-                ).permitAll().anyRequest().authenticated()).addFilterBefore(validate_filters, UsernamePasswordAuthenticationFilter.class);
+                ).permitAll().requestMatchers("/product/**").hasRole("admin").anyRequest().authenticated()).addFilterBefore(validate_filters, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
