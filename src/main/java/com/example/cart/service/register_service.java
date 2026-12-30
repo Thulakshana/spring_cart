@@ -21,7 +21,8 @@ public class register_service {
 
         reg.setFull_name(reg_details.getFull_name());
         reg.setAge(reg_details.getAge());
-        reg.setUser_role(reg_details.getUser_role());
+        // Public registration must not allow clients to create admin accounts.
+        reg.setUser_role("user");
         reg.setUsername(reg_details.getUsername());
         reg.setPassword(pass_en.encode(reg_details.getPassword()));
 

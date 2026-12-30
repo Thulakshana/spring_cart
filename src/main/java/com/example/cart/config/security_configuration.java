@@ -1,3 +1,4 @@
+
 package com.example.cart.config;
 
 import com.example.cart.security.token_validation_filter;
@@ -17,22 +18,9 @@ public class security_configuration {
     private final token_validation_filter validate_filters;
 
     @Bean
-    public PasswordEncoder password_encoder(){
+    public PasswordEncoder password_encoder() {
         return new BCryptPasswordEncoder();
     }
-
-   // @Bean
-  //  public SecurityFilterChain sc_filter_chain(HttpSecurity http)throws Exception{
-   //     http.cors(cors->{}).csrf(csrf->csrf.disable())
-    //            .authorizeHttpRequests(auth->auth.requestMatchers(
-    //                    "/register/register",
-    //                    "/register/loging"
-    //            ).permitAll().requestMatchers("/product/**").hasRole("admin").anyRequest().authenticated()).addFilterBefore(validate_filters, UsernamePasswordAuthenticationFilter.class);
-//
-    //    return http.build();
-  //  }
-
-
 
     @Bean
     public SecurityFilterChain sc_filter_chain(
@@ -56,6 +44,14 @@ public class security_configuration {
                         .requestMatchers("/cart/**")
                         .hasRole("user")
 
+                        .requestMatchers("/admin/orders/**")
+                        .hasRole("admin")
+
+                        .requestMatchers("/orders/**")
+                        .hasRole("user")
+
+                        .requestMatchers("/notifications/**").hasRole("user")
+
                         .anyRequest().authenticated()
                 )
 
@@ -66,6 +62,4 @@ public class security_configuration {
 
         return http.build();
     }
-
-
 }
